@@ -1,9 +1,9 @@
 // src/App.jsx
 import { useState } from 'react'
-import SubscriptionGate from './components/SubscriptionGate'
-import AdminDashboard from './components/AdminDashboard'
-import AgriScanApp from './components/AgriScanApp'
-import { useAuth } from './hooks/useAuth'
+import SubscriptionGate from './SubscriptionGate'
+import AdminDashboard from './AdminDashboard'
+import AgriScanApp from './AgriScanApp'
+import { useAuth } from './useAuth'
 
 export default function App() {
   const { profile, subscription, incrementScan } = useAuth()
