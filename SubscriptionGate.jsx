@@ -1,6 +1,6 @@
 // src/components/SubscriptionGate.jsx
 import { useState } from 'react'
-import { useAuth, FREE_SCANS } from '../hooks/useAuth'
+import { useAuth, FREE_SCANS } from '../useAuth'
 import PaymentSubmission from './PaymentSubmission'
 
 function AuthForm() {
