@@ -1,5 +1,5 @@
 // src/lib/diagnose.js
-import { supabase } from './supabase'
+import { supabase } from './supabase-client'
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
