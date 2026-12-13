@@ -76,7 +76,7 @@ export default function AgriScanApp({ freeLeft, onScanUsed }) {
         setResult(r); logResult(r)
       }
     } catch (err) {
-      setAiError('Analyse indisponible pour le moment. Réessaie dans un instant.')
+      setAiError(`Analyse indisponible : ${err.message}`)
     }
     setScanning(false); setTab('diag')
   }
