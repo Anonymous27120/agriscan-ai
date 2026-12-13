@@ -1,6 +1,6 @@
 // src/components/AdminDashboard.jsx
 import { useEffect, useState, useCallback } from 'react'
-import { supabase } from '../supabase'
+import { supabase } from '../supabase-client'
 import { PLANS } from './PaymentSubmission'
 import { FREE_SCANS } from '../useAuth'
 
