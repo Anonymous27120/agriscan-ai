@@ -1,6 +1,6 @@
 // src/components/PaymentSubmission.jsx
 import { useState } from 'react'
-import { supabase } from '../supabase'
+import { supabase } from '../supabase-client'
 
 const MOMO_NUMBER = '+237 6 80 63 73 79'
 const MOMO_NAME = 'MARIE CHANTAL NGOALE EDJONGO'
