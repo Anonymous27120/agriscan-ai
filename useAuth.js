@@ -1,6 +1,6 @@
 // src/hooks/useAuth.js
 import { useEffect, useState, useCallback } from 'react'
-import { supabase } from '../supabase'
+import { supabase } from './supabase-client''
 
 export const FREE_SCANS = 5
 
