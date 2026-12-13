@@ -20,6 +20,5 @@ export async function diagnoseLeaf(file) {
   })
   if (error) throw error
   if (data?.error) throw new Error(data.error)
-  await supabase.rpc('increment_scan') // compte cette analyse dans le quota gratuit
   return data // { isPlant, plant, part, status, disease, confidence, description, symptoms, causes, treatments }
 }
