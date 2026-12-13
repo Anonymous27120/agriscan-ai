@@ -1,6 +1,6 @@
 // src/components/AgriScanApp.jsx
 import { useState } from 'react'
-import { diagnoseLeaf } from '../diagnose'
+import { diagnoseLeaf } from './diagnose'
 
 export const DISEASES = [
   {id:'mildiou',name:'Mildiou',crop:'Tomate',emoji:'🍅',symptoms:['Taches brun-vert huileuses','Duvet blanc sous la feuille'],treatments:['Retirer les feuilles atteintes','Bouillie bordelaise préventive']},
