@@ -1,8 +1,8 @@
 // src/components/AdminDashboard.jsx
 import { useEffect, useState, useCallback } from 'react'
-import { supabase } from '../lib/supabase'
+import { supabase } from '../supabase'
 import { PLANS } from './PaymentSubmission'
-import { FREE_SCANS } from '../hooks/useAuth'
+import { FREE_SCANS } from '../useAuth'
 
 export default function AdminDashboard() {
   const [pending, setPending] = useState([])
