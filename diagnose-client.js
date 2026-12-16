@@ -31,8 +31,9 @@ export async function diagnoseLeaf(file) {
       },
       body: JSON.stringify({ imageBase64, mediaType: 'image/jpeg' }),
     })
-  } catch (e) {
-    throw new Error(`${e.message} (${url})`)
+    } catch (e) {
+    const reach = await fetch(url, { mode: 'no-cors' }).then(() => 'joignable', () => 'injoignable')
+    throw new Error(`${e.message} | serveur ${reach} | ${session ? 'session ok' : 'sans session'}`)
   }
   const data = await res.json().catch(() => ({}))
   if (!res.ok || data.error) throw new Error(`${res.status} ${data.error || ''} ${data.detail || ''}`)
