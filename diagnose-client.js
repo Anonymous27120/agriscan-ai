@@ -19,7 +19,7 @@ function fileToBase64(file) {
 export async function diagnoseLeaf(file) {
   const imageBase64 = await fileToBase64(file)
   const { data: { session } } = await supabase.auth.getSession()
-  const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/diagnose`
+    const url = `${import.meta.env.VITE_SUPABASE_URL.replace(/\/+$/, '')}/functions/v1/diagnose`
   let res
   try {
     res = await fetch(url, {
