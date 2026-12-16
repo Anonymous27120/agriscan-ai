@@ -19,19 +19,16 @@ function fileToBase64(file) {
 export async function diagnoseLeaf(file) {
   const imageBase64 = await fileToBase64(file)
   const { data: { session } } = await supabase.auth.getSession()
-    const url = `${import.meta.env.VITE_SUPABASE_URL.replace(/\/+$/, '')}/functions/v1/diagnose`
+  const url = `${import.meta.env.VITE_SUPABASE_URL.replace(/\/+$/, '')}/functions/v1/diagnose`
   let res
   try {
-        res = await fetch(url, {
+    res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({ imageBase64, mediaType: 'image/jpeg', token: session?.access_token }),
-    }),
-      body: JSON.stringify({ imageBase64, mediaType: 'image/jpeg' }),
     })
-    } catch (e) {
-    const reach = await fetch(url, { mode: 'no-cors' }).then(() => 'joignable', () => 'injoignable')
-    throw new Error(`${e.message} | serveur ${reach} | ${session ? 'session ok' : 'sans session'}`)
+  } catch (e) {
+    throw new Error(`${e.message} | ${session ? 'session ok' : 'sans session'}`)
   }
   const data = await res.json().catch(() => ({}))
   if (!res.ok || data.error) throw new Error(`${res.status} ${data.error || ''} ${data.detail || ''}`)
