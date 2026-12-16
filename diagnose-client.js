@@ -31,6 +31,6 @@ export async function diagnoseLeaf(file) {
     throw new Error(`${e.message} | ${session ? 'session ok' : 'sans session'}`)
   }
   const data = await res.json().catch(() => ({}))
-  if (!res.ok || data.error) throw new Error(`${res.status} ${data.error || ''} ${data.detail || ''}`)
+    if (!res.ok || data.error) throw new Error(`${res.status} ${JSON.stringify(data)} ${new URL(url).host}`)
   return data
 }
