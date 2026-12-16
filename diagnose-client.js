@@ -22,13 +22,11 @@ export async function diagnoseLeaf(file) {
     const url = `${import.meta.env.VITE_SUPABASE_URL.replace(/\/+$/, '')}/functions/v1/diagnose`
   let res
   try {
-    res = await fetch(url, {
+        res = await fetch(url, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${session?.access_token}`,
-        apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
-      },
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ imageBase64, mediaType: 'image/jpeg', token: session?.access_token }),
+    }),
       body: JSON.stringify({ imageBase64, mediaType: 'image/jpeg' }),
     })
     } catch (e) {
