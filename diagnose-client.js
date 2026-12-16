@@ -1,4 +1,3 @@
-// src/lib/diagnose.js
 import { supabase } from './supabase-client'
 
 function fileToBase64(file) {
@@ -17,15 +16,25 @@ function fileToBase64(file) {
   })
 }
 
-// Diagnostique une plante à partir d'une photo. Fonctionne pour n'importe quel
-// utilisateur (pas besoin de compte Claude) : passe par ton backend Supabase,
-// qui utilise ta propre clé API Anthropic.
 export async function diagnoseLeaf(file) {
   const imageBase64 = await fileToBase64(file)
-  const { data, error } = await supabase.functions.invoke('diagnose', {
-    body: { imageBase64, mediaType: 'image/jpeg' },
-  })
-  if (error) throw error
-  if (data?.error) throw new Error(data.error)
-  return data // { isPlant, plant, part, status, disease, confidence, description, symptoms, causes, treatments }
+  const { data: { session } } = await supabase.auth.getSession()
+  const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/diagnose`
+  let res
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session?.access_token}`,
+        apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ imageBase64, mediaType: 'image/jpeg' }),
+    })
+  } catch (e) {
+    throw new Error(`${e.message} (${url})`)
+  }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok || data.error) throw new Error(`${res.status} ${data.error || ''} ${data.detail || ''}`)
+  return data
 }
